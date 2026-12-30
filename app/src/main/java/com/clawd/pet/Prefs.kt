@@ -13,6 +13,7 @@ class Prefs(context: Context) {
     var color: Int by IntPref("color", 1)
     var accessory: Int by IntPref("accessory", 10)
     var speed: Int by IntPref("speed", 1)
+    var activity: Int by IntPref("activity", 1)
     var gravity: Boolean by BoolPref("gravity", false)
     var wander: Boolean by BoolPref("wander", true)
     var phrases: Boolean by BoolPref("phrases", true)

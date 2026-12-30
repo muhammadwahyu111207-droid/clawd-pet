@@ -49,7 +49,29 @@ class FxView(context: Context, private val engine: PetEngine, private val prefs:
         val rotate = rot != 0f
         if (rotate) { canvas.save(); canvas.rotate(rot, cx, cy) }
         PetRenderer.draw(canvas, ox, oy, engine.unit, pal.body, pal.eye, engine.pose(), prefs.accessory)
+        if (engine.podiumActive) drawPodium(canvas, ox, engine.y, engine.unit)
         if (rotate) canvas.restore()
+    }
+
+    private fun drawPodium(canvas: Canvas, ox: Float, oy: Float, s: Int) {
+        fun r(x0: Float, y0: Float, x1: Float, y1: Float, c: Int) {
+            paint.color = c
+            paint.alpha = 255
+            canvas.drawRect(ox + x0 * s, oy + y0 * s, ox + x1 * s, oy + y1 * s, paint)
+        }
+        // Wooden podium base & rim right in front of Clawd
+        r(3f, 9f, 15f, 14f, 0xFF6B4226.toInt())
+        r(2f, 8.5f, 16f, 9.8f, 0xFF8C5A34.toInt())
+        r(4f, 10.5f, 14f, 13.2f, 0xFF4F2F19.toInt())
+        // Gold emblem bar
+        r(7.5f, 11f, 10.5f, 12.2f, 0xFFFFD24D.toInt())
+        // Tiny microphone stand + mic head
+        r(13f, 6.2f, 13.8f, 8.8f, 0xFF2B2B30.toInt())
+        r(12.2f, 5.4f, 14.4f, 6.6f, 0xFFCFD6E0.toInt())
+        // Mini Merah-Putih flag on left side of podium
+        r(3.2f, 4.5f, 3.8f, 8.6f, 0xFFD9C7A3.toInt())
+        r(0.2f, 4.5f, 3.2f, 5.6f, 0xFFE53935.toInt())
+        r(0.2f, 5.6f, 3.2f, 6.7f, 0xFFFFFFFF.toInt())
     }
 
     private fun drawParticles(canvas: Canvas) {

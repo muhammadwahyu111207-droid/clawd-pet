@@ -87,6 +87,7 @@ class MainActivity : Activity() {
 
         val ctrl = section(root, "Kontrol")
         button(ctrl, "Tampilkan / Sembunyikan") { ifEnabled { PetOverlayService.send(this, PetOverlayService.ACTION_TOGGLE) } }
+        button(ctrl, "Mulai Pidato! (Podium)") { ifEnabled { PetOverlayService.send(this, PetOverlayService.ACTION_SPEECH) } }
         button(ctrl, "Panggil ke tengah") { ifEnabled { PetOverlayService.send(this, PetOverlayService.ACTION_RECENTER) } }
         button(ctrl, "Beri makan") { ifEnabled { PetOverlayService.send(this, PetOverlayService.ACTION_FEED) } }
 
@@ -97,6 +98,7 @@ class MainActivity : Activity() {
         selector(look, "Ukuran", Skins.sizeNames, prefs.size) { prefs.size = it; refresh() }
 
         val beh = section(root, "Perilaku")
+        selector(beh, "Keaktifan aksi unik", Skins.activityNames, prefs.activity) { prefs.activity = it; refresh() }
         selector(beh, "Kecepatan", Skins.speedNames, prefs.speed) { prefs.speed = it; refresh() }
         switch(beh, "Jalan-jalan sendiri", prefs.wander) { prefs.wander = it; refresh() }
         switch(beh, "Gravitasi (jalan di bawah)", prefs.gravity) { prefs.gravity = it; refresh() }

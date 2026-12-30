@@ -93,6 +93,7 @@ class PetOverlayService : Service() {
         const val ACTION_TOGGLE = "com.clawd.pet.TOGGLE"
         const val ACTION_RECENTER = "com.clawd.pet.RECENTER"
         const val ACTION_FEED = "com.clawd.pet.FEED"
+        const val ACTION_SPEECH = "com.clawd.pet.SPEECH"
         const val ACTION_REFRESH = "com.clawd.pet.REFRESH"
         private const val CH = "clawd_pet"
         private const val NID = 42
@@ -157,6 +158,7 @@ class PetOverlayService : Service() {
             ACTION_TOGGLE -> { if (shown) hide() else show(); updateNotification() }
             ACTION_RECENTER -> { if (!shown) show(); engine.recenter() }
             ACTION_FEED -> { if (!shown) show(); engine.feed() }
+            ACTION_SPEECH -> { if (!shown) show(); engine.startSpeech() }
             ACTION_REFRESH -> {
                 if (!prefs.enabled) { stopEverything(); return START_NOT_STICKY }
                 engine.configure(); if (!shown) show() else syncSensors()
@@ -351,8 +353,8 @@ class PetOverlayService : Service() {
             .setOngoing(true)
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .addAction(0, toggle, servicePi(ACTION_TOGGLE, 1))
+            .addAction(0, "Pidato!", servicePi(ACTION_SPEECH, 4))
             .addAction(0, "Beri makan", servicePi(ACTION_FEED, 2))
-            .addAction(0, "Ke tengah", servicePi(ACTION_RECENTER, 3))
             .build()
     }
 

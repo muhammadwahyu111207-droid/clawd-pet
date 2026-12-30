@@ -158,6 +158,29 @@ object Phrases {
             "Ndak gampang goyah!",
             "Menempel dengan kuat!",
         ),
+        "speech" to listOf(
+            "Saudara-saudara sekalian! Perhatian!",
+            "Hei, antek-antek asing! Dengarkan ini!",
+            "Jangan hanya omon-omon doang, saudara-saudara!",
+            "MBG sangat bermanfaat buat kita semua!",
+            "Oke gas, oke gas! Kita lanjutkan!",
+            "Tetap tenang, jangan lupa minum air!",
+            "Hidup semangat! Gaskan terus!",
+            "Yang penting kita rukun, damai, dan kenyang!",
+            "Lapor! Pidato selesai, terima kasih!",
+        ),
+        "dance" to listOf(
+            "Oke gas, oke gas! Joget dulu~",
+            "Gemoy! Ayo goyang bareng!",
+            "Musik dulu biar ndak tegang!",
+            "Gaskan jogetnya, saudara-saudara!",
+        ),
+        "peek" to listOf(
+            "Hei, antek-antek asing! Lagi scroll apa?",
+            "Cilukba! Saya mengawasi dari pinggir!",
+            "Lapor! Jangan lupa istirahat mata!",
+            "Halo! Masih fokus kan?",
+        ),
     )
 
     fun pick(category: String, last: String?): String {

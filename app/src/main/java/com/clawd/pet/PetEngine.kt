@@ -84,6 +84,15 @@ class PetEngine(
     private var dragResist = false
     private var nextResistSay = 0.0
 
+    var podiumActive = false; private set
+    private var eventUntil = 0.0
+    private var nextEvent = 0.0
+    private var speechStep = 0
+    private var nextSpeechLine = 0.0
+    private var nextDanceHop = 0.0
+    private var danceDir = 1f
+    private var lastEventKind = -1
+
     var snackX = 0f; private set
     var snackY = 0f; private set
     var snackVisible = false; private set
@@ -191,6 +200,121 @@ class PetEngine(
         nextBlink = n + 2.0
         nextHungry = n + 20.0
         nextSnack = n + getSnackInterval()
+        nextEvent = n + 14.0
+        podiumActive = false
+    }
+
+    private fun getEventInterval(): Double {
+        return when (prefs.activity.coerceIn(0, 2)) {
+            0 -> Random.nextDouble(120.0, 180.0)
+            2 -> Random.nextDouble(15.0, 25.0)
+            else -> Random.nextDouble(30.0, 60.0)
+        }
+    }
+
+    fun startSpeech() {
+        val n = now()
+        val minX = 0f
+        val maxX = maxOf(0f, (screenW - petW).toFloat())
+        val minY = insetTop.toFloat()
+        val maxY = maxOf(insetTop.toFloat(), (screenH - insetBottom - petH).toFloat())
+        // Move right into the middle of the screen (Opsi 1 — visible while scrolling, still non-blocking!)
+        x = (minX + maxX) / 2f
+        y = cl(minY + (maxY - minY) * 0.48f, minY, maxY)
+        posReady = true
+        state = "speech"
+        podiumActive = true
+        speechStep = 0
+        nextSpeechLine = n + 2.8
+        eventUntil = n + 8.8
+        waveUntil = eventUntil
+        lastInteraction = n
+        look = 0
+        setExpr("happy", 8.8)
+        hop(dp(360))
+        haptic(0)
+        spawnParticle("star")
+        say("speech", true)
+    }
+
+    fun startDance() {
+        val n = now()
+        state = "dance"
+        podiumActive = false
+        eventUntil = n + 5.2
+        nextDanceHop = n
+        waveUntil = eventUntil
+        setExpr("happy", 5.2)
+        haptic(0)
+        say("dance", true)
+    }
+
+    private fun startPeek() {
+        val n = now()
+        val maxX = maxOf(0f, (screenW - petW).toFloat())
+        val minY = insetTop.toFloat()
+        val maxY = maxOf(insetTop.toFloat(), (screenH - insetBottom - petH).toFloat())
+        val fromLeft = Random.nextBoolean()
+        x = if (fromLeft) 0f else maxX
+        y = cl(minY + (maxY - minY) * Random.nextDouble(0.25, 0.72).toFloat(), minY, maxY)
+        look = if (fromLeft) 1 else -1
+        state = "peek"
+        podiumActive = false
+        eventUntil = n + 3.8
+        waveUntil = eventUntil
+        setExpr("surprised", 1.8)
+        hop(dp(300))
+        haptic(3)
+        say("peek", true)
+    }
+
+    private fun stepSpeech(n: Double) {
+        if (n >= nextSpeechLine && speechStep < 2) {
+            speechStep++
+            nextSpeechLine = n + 2.9
+            hop(dp(260))
+            haptic(3)
+            spawnParticle(if (speechStep == 1) "spark" else "star")
+            say("speech", true)
+        }
+        if (n >= eventUntil) {
+            podiumActive = false
+            state = "idle"
+            nextEvent = n + getEventInterval()
+            // Step gently aside so the center of the screen clears back up
+            val maxX = maxOf(0f, (screenW - petW).toFloat())
+            walkTarget = if (Random.nextBoolean()) dp(12) else maxOf(0f, maxX - dp(12))
+            walkVertical = false
+            walkToSnack = false
+            state = "walk"
+            nextAction = n + 2.5
+        }
+    }
+
+    private fun stepDance(dt: Float, n: Double, minX: Float, maxX: Float) {
+        x = cl(x + danceDir * dp(65) * dt, minX, maxX)
+        if (x <= minX + dp(4)) danceDir = 1f
+        if (x >= maxX - dp(4)) danceDir = -1f
+        if (n >= nextDanceHop) {
+            nextDanceHop = n + 0.55
+            danceDir = -danceDir
+            hop(dp(360))
+            haptic(0)
+            spawnParticle(if (Random.nextBoolean()) "note" else "star")
+        }
+        if (n >= eventUntil) {
+            state = "idle"
+            nextEvent = n + getEventInterval()
+            nextAction = n + 2.0
+        }
+    }
+
+    private fun stepPeek(n: Double) {
+        if (n >= eventUntil) {
+            state = "idle"
+            nextEvent = n + getEventInterval()
+            nextAction = n + 2.0
+        }
     }
 
     private fun getSnackInterval(): Double {
@@ -206,7 +330,8 @@ class PetEngine(
     fun nextDelayMs(): Long {
         val n = now()
         if (state == "press" || state == "drag" || state == "pet" || state == "fly" ||
-            state == "walk" || state == "eat" || hopActive || bubbleFadeOut || n < squashUntil ||
+            state == "walk" || state == "eat" || state == "speech" || state == "dance" || state == "peek" ||
+            hopActive || bubbleFadeOut || n < squashUntil ||
             (expr == "dizzy" && n < exprUntil) || particles.isNotEmpty()
         ) return 16
         if (state == "sleep") return 250
@@ -249,6 +374,9 @@ class PetEngine(
                 }
             }
             "eat" -> stepEat(n)
+            "speech" -> stepSpeech(n)
+            "dance" -> stepDance(dtf, n, minX, maxX)
+            "peek" -> stepPeek(n)
             "fly" -> stepFly(dtf, n, gravity, minX, maxX, minY, maxY)
             "idle", "walk", "sleep" -> stepGround(dtf, n, gravity, minX, maxX, minY, maxY)
         }
@@ -365,6 +493,29 @@ class PetEngine(
             return
         }
 
+        // Scheduled unique "alive" events: Podium Speech / Dance / Peek / Seek Attention
+        if (prefs.wander && state == "idle" && !hopActive && n >= nextEvent) {
+            var kind = Random.nextInt(4)
+            if (kind == lastEventKind) kind = (kind + 1) % 4
+            lastEventKind = kind
+            when (kind) {
+                0 -> startSpeech()
+                1 -> startDance()
+                2 -> startPeek()
+                else -> {
+                    // Cari perhatian: walk to center & ask for MBG
+                    walkTarget = (minX + maxX) / 2f
+                    walkVertical = false
+                    walkToSnack = false
+                    state = "walk"
+                    waveUntil = n + 3.0
+                    say("hungry", true)
+                    nextEvent = n + getEventInterval()
+                }
+            }
+            return
+        }
+
         if (n < nextAction || hopActive) return
         nextAction = n + Random.nextDouble(3.5, 9.0) / speed
         val roll = Random.nextFloat()
@@ -418,7 +569,7 @@ class PetEngine(
     }
 
     private fun land(n: Double) {
-        state = "idle"; vx = 0f; vy = 0f
+        state = "idle"; vx = 0f; vy = 0f; podiumActive = false
         squashUntil = n + 0.14
         nextAction = n + Random.nextDouble(2.0, 5.0)
         savePosition()
@@ -525,7 +676,7 @@ class PetEngine(
             "press" -> squash = 1
         }
 
-        if ((state == "idle" || state == "walk") && n < waveUntil)
+        if ((state == "idle" || state == "walk" || state == "speech" || state == "dance" || state == "peek") && n < waveUntil)
             arms = if ((n * 5).toInt() % 2 == 0) "wave1" else "wave2"
 
         if (hopActive && (state == "idle" || state == "walk")) {
@@ -582,7 +733,7 @@ class PetEngine(
         x = (minX + maxX) / 2f
         y = (minY + maxY) / 2f
         posReady = true
-        state = "idle"; vx = 0f; vy = 0f
+        state = "idle"; vx = 0f; vy = 0f; podiumActive = false
         lastInteraction = now()
         hop(dp(500))
         for (i in 0 until 3) spawnParticle("spark")

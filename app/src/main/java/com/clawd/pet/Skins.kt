@@ -43,6 +43,8 @@ object Skins {
 
     val hungerNames = listOf("Lambat", "Normal", "Cepat")
 
+    val activityNames = listOf("Santai (2-3 mnt)", "Hidup (30-60 dtk)", "Heboh (15-25 dtk)")
+
     val hungerFullSeconds = listOf(14400.0, 7200.0, 3600.0)
 
     const val HEART = 0xFFFF5C7A.toInt()
