@@ -118,7 +118,10 @@ class PetOverlayService : Service() {
         } else {
             @Suppress("DEPRECATION") getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
         }
-        engine = PetEngine(prefs, resources.displayMetrics.density) { code -> if (prefs.haptics) vibrate(code) }
+        engine = PetEngine(prefs, resources.displayMetrics.density) { code ->
+            if (prefs.haptics) vibrate(code)
+            if (prefs.sound) Sfx.play(code)
+        }
         buildParams()
         fxView = FxView(this, engine, prefs)
         touchView = TouchView(this, engine) { }

@@ -115,6 +115,7 @@ class MainActivity : Activity() {
         selector(hun, "Kecepatan lapar", Skins.hungerNames, prefs.hungerRate) { prefs.hungerRate = it; refresh() }
 
         val misc = section(root, "Lainnya")
+        switch(misc, "Efek suara (SFX)", prefs.sound) { prefs.sound = it }
         switch(misc, "Getaran", prefs.haptics) { prefs.haptics = it }
         switch(misc, "Mulai saat HP dinyalakan", prefs.autostart) { prefs.autostart = it }
 

@@ -19,6 +19,7 @@ class Prefs(context: Context) {
     var phraseFreq: Int by IntPref("phrase_freq", 1)
     var sleep: Int by IntPref("sleep", 1)
     var haptics: Boolean by BoolPref("haptics", true)
+    var sound: Boolean by BoolPref("sound", true)
     var hungerEnabled: Boolean by BoolPref("hunger_enabled", true)
     var hungerRate: Int by IntPref("hunger_rate", 1)
     var autostart: Boolean by BoolPref("autostart", false)
