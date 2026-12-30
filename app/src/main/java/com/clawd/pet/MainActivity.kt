@@ -79,52 +79,52 @@ class MainActivity : Activity() {
         root.setPadding(pad, 0, pad, pad)
         scroll.addView(root)
 
-        val main = section(root, "Питомец")
-        switch(main, "Питомец включён", prefs.enabled) { on ->
+        val main = section(root, "Peliharaan")
+        switch(main, "Aktifkan Clawd", prefs.enabled) { on ->
             prefs.enabled = on
             if (on) startPet() else PetOverlayService.send(this, PetOverlayService.ACTION_STOP)
         }
 
-        val ctrl = section(root, "Управление")
-        button(ctrl, "Показать / спрятать") { ifEnabled { PetOverlayService.send(this, PetOverlayService.ACTION_TOGGLE) } }
-        button(ctrl, "Позвать в центр") { ifEnabled { PetOverlayService.send(this, PetOverlayService.ACTION_RECENTER) } }
-        button(ctrl, "Покормить") { ifEnabled { PetOverlayService.send(this, PetOverlayService.ACTION_FEED) } }
+        val ctrl = section(root, "Kontrol")
+        button(ctrl, "Tampilkan / Sembunyikan") { ifEnabled { PetOverlayService.send(this, PetOverlayService.ACTION_TOGGLE) } }
+        button(ctrl, "Panggil ke tengah") { ifEnabled { PetOverlayService.send(this, PetOverlayService.ACTION_RECENTER) } }
+        button(ctrl, "Beri makan") { ifEnabled { PetOverlayService.send(this, PetOverlayService.ACTION_FEED) } }
 
-        val look = section(root, "Внешний вид")
-        button(look, "Имя питомца") { editName() }
-        selector(look, "Скин", Skins.palettes.map { it.name }, prefs.color) { prefs.color = it; refresh() }
-        selector(look, "Аксессуар", Skins.accessoryNames, prefs.accessory) { prefs.accessory = it; refresh() }
-        selector(look, "Размер", Skins.sizeNames, prefs.size) { prefs.size = it; refresh() }
+        val look = section(root, "Tampilan")
+        button(look, "Nama peliharaan") { editName() }
+        selector(look, "Skin", Skins.palettes.map { it.name }, prefs.color) { prefs.color = it; refresh() }
+        selector(look, "Aksesori", Skins.accessoryNames, prefs.accessory) { prefs.accessory = it; refresh() }
+        selector(look, "Ukuran", Skins.sizeNames, prefs.size) { prefs.size = it; refresh() }
 
-        val beh = section(root, "Поведение")
-        selector(beh, "Скорость", Skins.speedNames, prefs.speed) { prefs.speed = it; refresh() }
-        switch(beh, "Гуляет сам", prefs.wander) { prefs.wander = it; refresh() }
-        switch(beh, "Гравитация (ходит по полу)", prefs.gravity) { prefs.gravity = it; refresh() }
-        switch(beh, "Реакция на тряску и наклон", prefs.sensors) { prefs.sensors = it; refresh() }
-        switch(beh, "Упирается и хватается", prefs.cling) { prefs.cling = it; refresh() }
-        switch(beh, "Угощения на экране", prefs.snacks) { prefs.snacks = it; refresh() }
-        selector(beh, "Частота угощений", Skins.snackSpeedNames, prefs.snackSpeed) { prefs.snackSpeed = it; refresh() }
-        selector(beh, "Засыпает", Skins.sleepNames, prefs.sleep) { prefs.sleep = it; refresh() }
+        val beh = section(root, "Perilaku")
+        selector(beh, "Kecepatan", Skins.speedNames, prefs.speed) { prefs.speed = it; refresh() }
+        switch(beh, "Jalan-jalan sendiri", prefs.wander) { prefs.wander = it; refresh() }
+        switch(beh, "Gravitasi (jalan di bawah)", prefs.gravity) { prefs.gravity = it; refresh() }
+        switch(beh, "Reaksi goyang & miring", prefs.sensors) { prefs.sensors = it; refresh() }
+        switch(beh, "Menempel & pegangan", prefs.cling) { prefs.cling = it; refresh() }
+        switch(beh, "Camilan di layar", prefs.snacks) { prefs.snacks = it; refresh() }
+        selector(beh, "Frekuensi camilan", Skins.snackSpeedNames, prefs.snackSpeed) { prefs.snackSpeed = it; refresh() }
+        selector(beh, "Tertidur", Skins.sleepNames, prefs.sleep) { prefs.sleep = it; refresh() }
 
-        val phr = section(root, "Реплики")
-        switch(phr, "Показывать реплики", prefs.phrases) { prefs.phrases = it; refresh() }
-        selector(phr, "Частота реплик", Skins.phraseFreqNames, prefs.phraseFreq) { prefs.phraseFreq = it; refresh() }
+        val phr = section(root, "Obrolan")
+        switch(phr, "Tampilkan balon kata", prefs.phrases) { prefs.phrases = it; refresh() }
+        selector(phr, "Frekuensi bicara", Skins.phraseFreqNames, prefs.phraseFreq) { prefs.phraseFreq = it; refresh() }
 
-        val hun = section(root, "Голод")
-        switch(hun, "Питомец хочет есть", prefs.hungerEnabled) { prefs.hungerEnabled = it; refresh() }
-        selector(hun, "Скорость голода", Skins.hungerNames, prefs.hungerRate) { prefs.hungerRate = it; refresh() }
+        val hun = section(root, "Lapar")
+        switch(hun, "Bisa merasa lapar", prefs.hungerEnabled) { prefs.hungerEnabled = it; refresh() }
+        selector(hun, "Kecepatan lapar", Skins.hungerNames, prefs.hungerRate) { prefs.hungerRate = it; refresh() }
 
-        val misc = section(root, "Прочее")
-        switch(misc, "Вибрация", prefs.haptics) { prefs.haptics = it }
-        switch(misc, "Запуск при включении телефона", prefs.autostart) { prefs.autostart = it }
+        val misc = section(root, "Lainnya")
+        switch(misc, "Getaran", prefs.haptics) { prefs.haptics = it }
+        switch(misc, "Mulai saat HP dinyalakan", prefs.autostart) { prefs.autostart = it }
 
-        val stat = section(root, "Статистика")
+        val stat = section(root, "Statistik")
         statsView = note(stat, "")
-        button(stat, "Сбросить статистику") { prefs.resetStats(); refreshStats(); preview.refresh() }
+        button(stat, "Reset statistik") { prefs.resetStats(); refreshStats(); preview.refresh() }
 
-        val perm = section(root, "Разрешения")
-        button(perm, "Разрешить «Поверх других приложений»") { requestOverlay() }
-        button(perm, "Разрешить уведомления") { requestNotif() }
+        val perm = section(root, "Izin")
+        button(perm, "Izinkan «Tampil di atas aplikasi»") { requestOverlay() }
+        button(perm, "Izinkan notifikasi") { requestNotif() }
 
         return outer
     }
@@ -304,19 +304,19 @@ class MainActivity : Activity() {
         wrap.setPadding(padH, pad / 2, padH, 0)
         wrap.addView(input)
         AlertDialog.Builder(this)
-            .setTitle("Имя питомца")
+            .setTitle("Nama peliharaan")
             .setView(wrap)
             .setPositiveButton("OK") { _, _ ->
                 val name = input.text.toString().trim().take(16)
                 if (name.isNotEmpty()) { prefs.petName = name; refresh(); refreshStats() }
             }
-            .setNegativeButton("Отмена", null)
+            .setNegativeButton("Batal", null)
             .show()
     }
 
     private fun ifEnabled(block: () -> Unit) {
-        if (!prefs.enabled) { toast("Сначала включи питомца"); return }
-        if (!overlayOk()) { toast("Нужно разрешение «Поверх других приложений»"); requestOverlay(); return }
+        if (!prefs.enabled) { toast("Aktifkan peliharaan dulu"); return }
+        if (!overlayOk()) { toast("Butuh izin «Tampil di atas aplikasi»"); requestOverlay(); return }
         block()
     }
 
@@ -331,25 +331,25 @@ class MainActivity : Activity() {
     private fun overlayOk() = Build.VERSION.SDK_INT < 23 || Settings.canDrawOverlays(this)
 
     private fun requestOverlay() {
-        if (overlayOk()) { toast("Уже разрешено"); return }
+        if (overlayOk()) { toast("Sudah diizinkan"); return }
         val i = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName"))
         try { startActivity(i) } catch (_: Exception) {}
     }
 
     private fun requestNotif() {
         if (Build.VERSION.SDK_INT >= 33) requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 7)
-        else toast("Не требуется на этой версии Android")
+        else toast("Tidak diperlukan di versi Android ini")
     }
 
     private fun toast(t: String) = Toast.makeText(this, t, Toast.LENGTH_SHORT).show()
 
     private fun refreshStatus() {
-        statusView.text = if (overlayOk()) "Разрешение оверлея выдано ✓"
-        else "Нужно разрешение «Поверх других приложений»"
+        statusView.text = if (overlayOk()) "Izin overlay sudah aktif ✓"
+        else "Butuh izin «Tampil di atas aplikasi»"
     }
 
     private fun refreshStats() {
-        statsView.text = "Имя: ${prefs.petName}    Возраст: ${prefs.ageDays()} дн.\n" +
-            "Погладили: ${prefs.petsCount}    Покормили: ${prefs.feedCount}    Игр: ${prefs.playCount}"
+        statsView.text = "Nama: ${prefs.petName}    Umur: ${prefs.ageDays()} hari\n" +
+            "Dielus: ${prefs.petsCount}    Diberi makan: ${prefs.feedCount}    Main: ${prefs.playCount}"
     }
 }

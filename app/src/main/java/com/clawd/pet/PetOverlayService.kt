@@ -339,17 +339,17 @@ class PetOverlayService : Service() {
 
     private fun buildNotification(): Notification {
         ensureChannel()
-        val toggle = if (shown) "Спрятать" else "Показать"
+        val toggle = if (shown) "Sembunyikan" else "Tampilkan"
         return NotificationCompat.Builder(this, CH)
             .setSmallIcon(R.drawable.ic_stat_clawd)
             .setContentTitle("Clawd")
-            .setContentText(if (shown) "Питомец гуляет по экрану" else "Питомец спрятан")
+            .setContentText(if (shown) "Sedang jalan-jalan di layar" else "Sedang bersembunyi")
             .setContentIntent(openPi())
             .setOngoing(true)
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .addAction(0, toggle, servicePi(ACTION_TOGGLE, 1))
-            .addAction(0, "Покормить", servicePi(ACTION_FEED, 2))
-            .addAction(0, "В центр", servicePi(ACTION_RECENTER, 3))
+            .addAction(0, "Beri makan", servicePi(ACTION_FEED, 2))
+            .addAction(0, "Ke tengah", servicePi(ACTION_RECENTER, 3))
             .build()
     }
 
