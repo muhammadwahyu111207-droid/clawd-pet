@@ -232,7 +232,7 @@ class PetEngine(
         look = 0
         setExpr("happy", 8.8)
         hop(dp(360))
-        haptic(0)
+        haptic(2)
         spawnParticle("star")
         say("speech", true)
     }
