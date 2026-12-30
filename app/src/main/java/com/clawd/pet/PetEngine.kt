@@ -798,7 +798,7 @@ class PetEngine(
             for (i in 0 until 3) spawnParticle("spark")
             haptic(0)
             prefs.playCount = prefs.playCount + 1
-            if (Random.nextFloat() < 0.4f) say("jump")
+            say("jump", true)
             return
         }
         lastTap = n
@@ -811,6 +811,6 @@ class PetEngine(
         squashUntil = n + 0.12
         setExpr("surprised", 0.45)
         hop(dp(330)); haptic(3)
-        if (Random.nextFloat() < 0.35f) say("tap")
+        say("tap", true)
     }
 }

@@ -216,6 +216,16 @@ object PetRenderer {
                 px(cxMid, top - 4, cxMid + 1, top - 1, petal)
                 px(cxMid, top - 3, cxMid + 1, top - 2, mid)
             }
+            10 -> {
+                val peci = 0xFF15151A.toInt(); val shine = 0xFF2F2F38.toInt()
+                val trim = 0xFFB8A27A.toInt()
+                px(left + 1, top - 2, right - 1, top, peci)
+                px(left + 2, top - 3, right - 2, top - 2, peci)
+                px(left + 3, top - 2, right - 5, top - 1, shine)
+                // Crisp subtle safari collar / pocket accents
+                px(left + 2, bottom - 2, left + 4, bottom - 1, trim)
+                px(right - 4, bottom - 2, right - 2, bottom - 1, trim)
+            }
         }
     }
 }

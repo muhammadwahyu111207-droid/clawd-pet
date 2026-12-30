@@ -8,6 +8,7 @@ object Skins {
 
     val palettes: List<Palette> = listOf(
         Palette("Claude", argb(0xFFD97757), argb(0xFF1A1A1A)),
+        Palette("Safari Keren", argb(0xFFD6BE96), argb(0xFF1F1A14)),
         Palette("Mint", argb(0xFF4FBF98), argb(0xFF12241D)),
         Palette("Lavender", argb(0xFF9B8AEE), argb(0xFF1B1631)),
         Palette("Biru Langit", argb(0xFF4FA8E8), argb(0xFF0E1C29)),
@@ -32,10 +33,10 @@ object Skins {
     val snackSpeedNames = listOf("Jarang", "Normal", "Sering")
 
     val accessoryNames =
-        listOf("Tidak ada", "Kupluk", "Topi", "Kacamata", "Kacamata hitam", "Halo", "Pita", "Mahkota", "Headphone", "Bunga")
+        listOf("Tidak ada", "Kupluk", "Topi", "Kacamata", "Kacamata hitam", "Halo", "Pita", "Mahkota", "Headphone", "Bunga", "Peci Hitam")
 
     val phraseFreqNames = listOf("Jarang", "Kadang", "Sering")
-    val phraseFreqChance = listOf(0.12, 0.28, 0.5)
+    val phraseFreqChance = listOf(0.25, 0.5, 0.85)
 
     val sleepNames = listOf("Setelah 1 menit", "Setelah 3 menit", "Setelah 10 menit", "Jangan tidur")
     val sleepSeconds = listOf(60, 180, 600, 0)
